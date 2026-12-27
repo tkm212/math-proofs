@@ -46,7 +46,7 @@ In the six-recipient example, either source alone at 0.7 yielded no contacts. To
 
 ## Files and verification
 
-- [Original scripts](original/experiments.py) and [stress tests](original/stress.py) reproduce the scalar, six-recipient and large-network results. The [original logs](original/) preserve the incomplete run. The candidate identifier was removed from the manuscript source and public PDF.
+- [Original scripts](original/experiments.py) and [stress tests](original/stress.py) reproduce the scalar, six-recipient and large-network results. The [original logs](original/) preserve the incomplete run.
 - [Replay outputs](results/replay/) include [Figure 1](results/replay/scalar.pdf), [Figure 2](results/replay/network.pdf), [the completed stress log](results/replay/stress.txt) and [the main log](results/replay/results.txt). Timings depend on hardware.
 - [Model](model.py), [input generation](stress.py) and [batch driver](batch.py) repeat the network calculations with the same equations and RNG sequence. [Per-case records](results/runs/) include the active sets, contact times and parallel rounds. The [methods note](METHODS.md) explains indexing, tolerances and limits.
 - [Tests](test_model.py) check scalar crossing, synergy, timing certificates, simultaneous switches, network construction and saved sets. [Checksums](SHA256SUMS) cover the distributed files. Run `sha256sum -c SHA256SUMS` from this folder.
