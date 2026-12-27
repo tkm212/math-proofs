@@ -4,7 +4,13 @@
 
 Can a sustained input recruit a network of resting regions, and which regions must remain below a specified threshold? This project studies those questions in a reduced, progressive Epileptor model. Once a recipient reaches its guard, its output stays at a fixed plateau.
 
-**Research draft, 29 November 2026.** The computations use synthetic networks only. Guard contact is a model event. It does not establish observed seizure activity or clinical efficacy. The proofs await independent review.
+**Research draft, revised 27 December 2026.** The computations use synthetic networks only. Guard contact is a model event. It does not establish observed seizure activity or clinical efficacy. The proofs await independent review.
+
+## Review and attribution
+
+[Proof-by-proof audit](REVIEW.md) · [Prior art and novelty assessment](NOVELTY.md) · [Solver comparison](METHODS.md#solver-sensitivity)
+
+The project owner attributes all conjectures, mathematical techniques proposed for this model, proofs and counterexamples to AI. AI generated the manuscript and numerical work and performed the internal audit. The owner provided project direction and materials. No independent mathematical review or claim of priority follows from this process.
 
 ## Reproduce the experiments
 
@@ -20,15 +26,16 @@ Alternatively, in an isolated Python 3.12 environment, run
 python -m pip install -r requirements.txt
 python -m unittest -v
 python reproduce.py
+OPENBLAS_NUM_THREADS=1 python review_checks.py
 ```
 
-The first command with uv runs the full numerical workflow. The six unit tests provide a shorter check. The tested environment was Python 3.12.16 with the three direct dependencies pinned in [requirements.txt](requirements.txt). Use `python reproduce.py --workers 1` for serial execution. Run without Python optimisation so the original assertions are enabled.
+The first command with uv replays the original experiments and the 41 network cases. For the additional adversarial checks, substitute `review_checks.py` for `reproduce.py` in the uv command and set `OPENBLAS_NUM_THREADS=1`. The six unit tests provide a shorter check. The tested environment was Python 3.12.16 with the three direct dependencies pinned in [requirements.txt](requirements.txt). Use `python reproduce.py --workers 1` for serial execution. Run without Python optimisation so the original assertions are enabled.
 
 The runner copies the supplied scripts to a temporary directory, regenerates three figures and two logs, then recomputes the network cases with a separate implementation. Output goes to `generated/`. Repeated runs replace generated results. The archived inputs and reference results remain unchanged. A failed comparison raises an exception.
 
 ## What the rerun found
 
-The original scripts completed all five large-network runs. The last two post-fold integrations had timed out when the manuscript was written. The new counts at **1.25× and 1.50× are 13 and 17**. At 1.50× the final post-fold contact occurred at 5.98459 slow units, within the 20-unit horizon.
+The BDF replay completed all five large-network runs. At 1.25×, BDF and a tighter Radau check agreed on 13 post-fold contacts. **At 1.50× the post-fold result depends on solver settings.** BDF at the original tolerances reported 17 contacts with the last at 5.98459 slow units. Two Radau settings recorded 15. At the tightest tested tolerances, both methods found 17 and the last time was near 8.99. The table below records the baseline BDF run. Only two post-fold recipients at 1.50× have an algebraic lower certificate.
 
 | Seed multiplier | Fold lower | Fold ODE | Adaptive upper | Adaptive ODE | Fixed upper | Post-fold lower | Post-fold ODE |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -51,7 +58,7 @@ In the six-recipient example, either source alone at 0.7 yielded no contacts. To
 - [Model](model.py), [input generation](stress.py) and [batch driver](batch.py) repeat the network calculations with the same equations and RNG sequence. [Per-case records](results/runs/) include the active sets, contact times and parallel rounds. The [methods note](METHODS.md) explains indexing, tolerances and limits.
 - [Tests](test_model.py) check scalar crossing, synergy, timing certificates, simultaneous switches, network construction and saved sets. [Checksums](SHA256SUMS) cover the distributed files. Run `sha256sum -c SHA256SUMS` from this folder.
 
-To rebuild the paper, run `cd original` then `pdflatex paper.tex` twice with a full TeX Live installation, or use `tectonic paper.tex`. Both manuscript figures are supplied. The archived text retains the original experimental status. Use the table above for the subsequent runs.
+To rebuild the paper, run `cd original` then `pdflatex paper.tex` twice with a full TeX Live installation, or use `tectonic paper.tex`. Both manuscript figures are supplied. The revised manuscript includes the completed runs and sensitivity findings. The historical logs preserve the original stopping point.
 
 ## Statement and proposed results
 

@@ -1,5 +1,5 @@
 Finite-rate seizure cascades in heterogeneous Epileptor networks
-Research manuscript, 29 November 2026. No clinical or patient data used.
+Original experiments, 29 November 2026. Manuscript revised 27 December 2026. No clinical or patient data used.
 
 Files:
   paper.tex           LaTeX manuscript source (compile twice with pdflatex)
@@ -10,6 +10,9 @@ Files:
   stress.txt          Raw output of stress test, including the completed 36-network test;
                       the large post-fold run timed out after the first three cases.
   adaptive_console.txt  Separately completed adaptive-guard comparisons.
+
+See ../METHODS.md for completed replays and post-fold sensitivity, and
+../REVIEW.md for the AI proof audit. The historical logs remain unchanged.
 
 Requirements: Python 3 with numpy, scipy, matplotlib.
 Suggested commands from this directory:

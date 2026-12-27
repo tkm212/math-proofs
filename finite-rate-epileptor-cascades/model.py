@@ -72,7 +72,7 @@ def closure(net, seeds, c, certificates=None):
         active[idx[hit]] = True
     return set(np.flatnonzero(active)), rounds
 
-def simulate(net, seeds, c, horizon=20):
+def simulate(net, seeds, c, horizon=20, *, method='BDF', rtol=2e-8, max_step=.15):
     """Stop at earliest contact, retain surviving states, rebuild reduced Jacobian."""
     times = np.full(len(c), np.inf)
     u,w = np.zeros_like(c), np.zeros_like(c)
@@ -91,8 +91,8 @@ def simulate(net, seeds, c, horizon=20):
             return np.min(c[idx]-y[:n])
         event.terminal = True
         event.direction = -1
-        sol = solve_ivp(rhs,(t,horizon),np.r_[u[idx],w[idx]],method='BDF',
-                        jac=jac,rtol=2e-8,atol=2e-10,max_step=.15,events=event)
+        sol = solve_ivp(rhs,(t,horizon),np.r_[u[idx],w[idx]],method=method,
+                        jac=jac,rtol=rtol,atol=rtol/100,max_step=max_step,events=event)
         if not sol.success:
             raise RuntimeError(sol.message)
         t = sol.t[-1]
