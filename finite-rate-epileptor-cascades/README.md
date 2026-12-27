@@ -1,6 +1,57 @@
 # Finite-rate seizure cascades in heterogeneous Epileptor networks
 
-**Status:** Research draft dated 29 November 2026; not independently refereed. Priority is not established. No patient data used.
+[Read the manuscript](Finite_Rate_Epileptor_Cascades.pdf) · [LaTeX](original/paper.tex) · [Numerical results](results/summary.csv) · [Adaptive comparison](results/replay/adaptive.pdf)
+
+Can a sustained input recruit a network of resting regions, and which regions must remain below a specified threshold? This project studies those questions in a reduced, progressive Epileptor model. Once a recipient reaches its guard, its output stays at a fixed plateau.
+
+**Research draft, 29 November 2026.** The computations use synthetic networks only. Guard contact is a model event. It does not establish observed seizure activity or clinical efficacy. The proofs await independent review.
+
+## Reproduce the experiments
+
+From this folder, with uv installed, run
+
+```sh
+uv run --no-project --python 3.12 --with-requirements requirements.txt python reproduce.py
+```
+
+Alternatively, in an isolated Python 3.12 environment, run
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v
+python reproduce.py
+```
+
+The first command with uv runs the full numerical workflow. The six unit tests provide a shorter check. The tested environment was Python 3.12.16 with the three direct dependencies pinned in [requirements.txt](requirements.txt). Use `python reproduce.py --workers 1` for serial execution. Run without Python optimisation so the original assertions are enabled.
+
+The runner copies the supplied scripts to a temporary directory, regenerates three figures and two logs, then recomputes the network cases with a separate implementation. Output goes to `generated/`. Repeated runs replace generated results. The archived inputs and reference results remain unchanged. A failed comparison raises an exception.
+
+## What the rerun found
+
+The original scripts completed all five large-network runs. The last two post-fold integrations had timed out when the manuscript was written. The new counts at **1.25× and 1.50× are 13 and 17**. At 1.50× the final post-fold contact occurred at 5.98459 slow units, within the 20-unit horizon.
+
+| Seed multiplier | Fold lower | Fold ODE | Adaptive upper | Adaptive ODE | Fixed upper | Post-fold lower | Post-fold ODE |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.55 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
+| 0.75 | 5 | 5 | 5 | 5 | 22 | 0 | 5 |
+| 1.00 | 11 | 11 | 27 | 27 | 64 | 0 | 11 |
+| 1.25 | 13 | 13 | 27 | 27 | 64 | 0 | 13 |
+| 1.50 | 17 | 17 | 36 | 36 | 64 | 2 | 17 |
+
+Each ODE column uses its own guard and latch rule. Identical counts can conceal different times. At 1.50× the last fold contact was at 1.39671. The post-fold algebraic lower bound applies only to the post-fold model.
+
+For **36 of 36** random networks, the adaptive closure equalled its ODE set, the fold ODE set lay between the fold and adaptive closures, and the post-fold ODE set contained its lower closure. Mean enclosure width was 20/36 recipients and the maximum was 8. Fold equality in this sample does not extend to a general theorem. Section 8.1 gives the scalar counterexample.
+
+In the six-recipient example, either source alone at 0.7 yielded no contacts. Together they recruited recipients 1–5, leaving 6 protected. The second algebraic round contained 2 and 3, which contacted at different times (0.41505 and 0.42025).
+
+## Files and verification
+
+- [Original scripts](original/experiments.py) and [stress tests](original/stress.py) reproduce the scalar, six-recipient and large-network results. The [original logs](original/) preserve the incomplete run. The candidate identifier was removed from the manuscript source and public PDF.
+- [Replay outputs](results/replay/) include [Figure 1](results/replay/scalar.pdf), [Figure 2](results/replay/network.pdf), [the completed stress log](results/replay/stress.txt) and [the main log](results/replay/results.txt). Timings depend on hardware.
+- [Model](model.py), [input generation](stress.py) and [batch driver](batch.py) repeat the network calculations with the same equations and RNG sequence. [Per-case records](results/runs/) include the active sets, contact times and parallel rounds. The [methods note](METHODS.md) explains indexing, tolerances and limits.
+- [Tests](test_model.py) check scalar crossing, synergy, timing certificates, simultaneous switches, network construction and saved sets. [Checksums](SHA256SUMS) cover the distributed files. Run `sha256sum -c SHA256SUMS` from this folder.
+
+To rebuild the paper, run `cd original` then `pdflatex paper.tex` twice with a full TeX Live installation, or use `tectonic paper.tex`. Both manuscript figures are supplied. The archived text retains the original experimental status. Use the table above for the subsequent runs.
 
 ## Statement and proposed results
 
@@ -14,14 +65,4 @@ For the two-dimensional permittivity-coupled Epileptor with progressive guard-tr
 - Theorems 7.1–7.2: robust containment under interval coupling uncertainty and forced contact under cumulative-drive envelopes.
 - Proposition 8.1: cascade size need not be submodular in the selected seeds.
 
-## Evidence and reproduction
 
-The manuscript reports scalar, six-recipient and 160-recipient synthetic examples and 36 random-network stress tests. It reports agreement with the exact adaptive pre-fold closure and the predicted fold/post-fold inclusions in all 36 stress tests. These are reported floating-point checks, not independently verified proofs or validated interval computations.
-
-The reported simulations use SciPy BDF with sparse analytic Jacobian, relative tolerance 2e-8, absolute tolerance 2e-10, maximum step 0.15 slow units, and first-contact events; the scalar example uses Radau and tighter tolerance. Reproduction requires the original code bundle and deterministic seeds. Neither the code bundle nor the original PDF is included in this commit; no checks have been rerun.
-
-## References and scope
-
-Source manuscript: `Finite_Rate_Epileptor_Cascades.pdf`, 29 November 2026, extending *Computational Modelling of Seizure Dynamics: The Epileptor and Whole Brain Modelling of Epilepsy* (Trinity Term 2024) and a preceding finite-amplitude recruitment study. See the manuscript for its complete bibliography and proofs, including references to Jirsa et al. and Proix et al.
-
-The results concern guard reachability and conditional recruitment in a specified progressive model, not observed ictal activity, seizure termination, or clinical efficacy. The manuscript's proofs and numerical claims await independent review.

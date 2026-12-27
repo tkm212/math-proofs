@@ -1,0 +1,57 @@
+{
+  "seed": 70319,
+  "trial": 15,
+  "multiplier": null,
+  "eps": 0.0006283354011236963,
+  "seeds": [
+    2.0135283140698865,
+    0.7816411195050532
+  ],
+  "fold": {
+    "static": [
+      4
+    ],
+    "ode": [
+      4
+    ],
+    "rounds": [
+      [
+        4
+      ]
+    ],
+    "times": {
+      "4": 0.6997194753911622
+    }
+  },
+  "safe": {
+    "static": [
+      4
+    ],
+    "ode": [
+      4
+    ],
+    "rounds": [
+      [
+        4
+      ]
+    ],
+    "times": {
+      "4": 0.3187927298736386
+    }
+  },
+  "post": {
+    "static": [],
+    "ode": [
+      4
+    ],
+    "rounds": [],
+    "times": {
+      "4": 1.6216199168622498
+    }
+  },
+  "safe_equal": true,
+  "sandwich": true,
+  "post_contains": true,
+  "fold_equal": true,
+  "width": 0
+}

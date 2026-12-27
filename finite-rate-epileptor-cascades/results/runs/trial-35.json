@@ -1,0 +1,33 @@
+{
+  "seed": 70319,
+  "trial": 35,
+  "multiplier": null,
+  "eps": 0.00011222593836582652,
+  "seeds": [
+    0.5584105757894287,
+    1.5522577381876053
+  ],
+  "fold": {
+    "static": [],
+    "ode": [],
+    "rounds": [],
+    "times": {}
+  },
+  "safe": {
+    "static": [],
+    "ode": [],
+    "rounds": [],
+    "times": {}
+  },
+  "post": {
+    "static": [],
+    "ode": [],
+    "rounds": [],
+    "times": {}
+  },
+  "safe_equal": true,
+  "sandwich": true,
+  "post_contains": true,
+  "fold_equal": true,
+  "width": 0
+}
