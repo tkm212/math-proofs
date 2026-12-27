@@ -1,0 +1,67 @@
+# Adversarial mathematical review
+
+27 December 2026 · [Revised manuscript](Finite_Rate_Epileptor_Cascades.pdf) · [Literature comparison](NOVELTY.md) · [Numerical challenge](results/sensitivity.jsonl)
+
+**Verdict.** I found no counterexample to the central equality in Theorem 6.2 under the stated progressive rule. The argument needs two different facts. Static infeasibility forces *some* further contact. A separate order argument prevents any member of the maximal protected set from contacting. Neither fact identifies the chronological order of contacts. The most consequential numerical issue is that a standard solver setting changes the observed post-fold set at multiplier 1.50.
+
+This AI-generated audit compares the [pre-revision text](https://github.com/tkm212/math-proofs/blob/dcd2487c8e48e55adadb3e789adc6d514a892eb4/finite-rate-epileptor-cascades/original/paper.tex) with the revised claims. It is neither external peer review nor a machine-checked proof. Numbers below follow the manuscript, including its shared numbering of definitions, lemmas and theorems. The question throughout is first contact from the specified rest state. No claim about attainment of an ictal attractor follows.
+
+## Model and preliminary bounds
+
+**Section 2 derivation.** Subtract the calibrated equation at rest before substituting the displacements. The coupling contributes positive neighbour inputs and negative row loss. The seed edges remain in that loss even when their output vanishes. Differentiation gives the lower slope bound $3x^2+4x=3(x+2/3)^2-4/3$. Concavity of the cubic holds up to $x=-2/3$. Extending the proof to larger guards would lose concavity. The reduction and permanent latching are modelling assumptions.
+
+**Definition 2.1 and Lemma 2.2.** The lower slow face is the dangerous one. At that face the worst state has own displacement at the cap and resting neighbours at the lower bound. The cubic lower restoring term dominates the linear loss as the box grows. At the upper slow face the worst own displacement is $-L$. No inequality is needed on the activation face, because the evolution there stops. Continuous surviving states and simultaneous removal prevent resets or infinitely many switches. For bounded signed inputs include *all* incoming edges in the lower-face estimate. Merely imposing an upper limit would give no common global lower face. The revision makes measurability and local essential boundedness explicit. On finite intervals a local lower bound suffices for Theorem 4.2.
+
+## Static claims
+
+**Lemma 3.1.** Tested the clipping boundary where $T(p)\le p$ may hold with positive residual. A post-fixed inequality of this form alone cannot certify feasibility at the cap. The proof uses actual residual feasibility of $p$. Iteration gives $q^A\le p$, so a violated coordinate must equal the cap in both vectors. Nonnegative off-diagonal weights then transfer the violation to $p$. The contraction constant uses the minimum slope of $g$, not of $W$. It stays below one even when the fast slope vanishes. With zero input or a zero row the conclusion still holds.
+
+**Lemma 3.2.** A negative minimum $m$ makes the incoming term at least the row sum times $m$. Since the diagonal exceeds that sum, this is strictly greater than $D_i m$, while $g_i(m)<D_i m$. The inequality reverses correctly for negative $m$. Negative external forcing would break this step. The signed-input extension of the barrier does not transfer to this lemma.
+
+**Definition 3.3 and Theorem 3.4.** Compare iterates restricted to the common survivors. Each removed coordinate is replaced by a plateau at least as large as all its iterates. A positive residual stays positive at any surviving saturated coordinate. Thus every algebraic round stays below every fixed set. Separately, any proposed protected set survives all rounds by comparing with its own witness and maximum outside outputs. Its union is protected because it equals the terminal complement. The revision handles the empty complement explicitly. Allowing a plateau below its guard breaks the replacement inequality.
+
+**Source threshold after Theorem 3.4.** Endpoint attainment uses closed constraints, bounded witness coordinates and a finite number of subsets. Monotonicity alone does not imply closedness. For one node, let the drive jump from zero to $2g(c)$ at amplitude 1. Protection holds on $[0,1)$ with a missing endpoint. The revised optimisation statement specifies a nonnegative affine drive ray, fixed losses and a finite bracket for bisection. Boundary decisions may remain unresolved with floating-point arithmetic.
+
+## Order and duality
+
+**Lemma 4.1.** Multiplying the questionable off-diagonal derivative by positive epsilon leaves $-\beta^2+(m-\varepsilon)\beta-\varepsilon D$. Its maximum over positive shear coefficients is nonnegative precisely at the stated threshold or above. For $m\le\varepsilon$ the vertex cannot help. The equality case gives zero, which suffices for weak cooperation. Sharpness applies only to this shear family. The two transformed equations now occupy separate lines.
+
+**Theorem 4.2.** A closed invariant upper box alone would allow contact when $q_i=c_i$. For this coordinate $z_i=q_i-u_i$ obeys $z_i'\ge-K_i z_i$, with $z_i(0)=c_i>0$. A finite-interval box gives finite $K_i$ and hence strict separation until any proposed first contact. If $q_i=0$, the positive guard already provides strict separation. At outside switches the surviving states stay continuous. This reasoning allows external input signals bounded above by the specified plateaus. It does not require the entire network to remain in the cone.
+
+**Lemma 5.1.** Adding the fast equation multiplied by its time-scale coefficient to the slow derivative cancels the slow state. Keeping the same resting set is essential. No differentiability of the latched coordinate at the switch is used.
+
+**Theorem 5.2.** The minimax swap uses a compact signed box and simplex, convexity in state and linearity in the mixture. Zero components of the mixture cause no difficulty on a compact box. The signed lemma excludes feasible negative witnesses. Infeasibility gives a strictly positive minimum by attainment. If a witness exists, the minimum can be negative. The proof needs only nonpositivity in that case. Integrating the positive scalar drift bounds the time to the next event, without identifying which event.
+
+**Theorem 5.3.** Check the transpose carefully. The chosen vector is the transpose of row $i$ of the inverse. The Neumann expansion gives a positive diagonal even for reducible graphs. Convexity gives $R(v)\ge R(q)-J(v-q)$. The remaining linear term has sign $c_i-v_i\ge0$ only because the selected coordinate is saturated. Replacing it by an arbitrary index is unjustified. The witness certifies a positive margin and need not maximise it.
+
+**Remark 5.4.** Bounded endpoints imply vanishing time-averaged residual for an infinite event-free trajectory. Jensen gives a componentwise inequality at the average displacement. A subsequence in the compact box suffices. No convergence of the trajectory is assumed.
+
+## Reachability and deadlines
+
+**Theorem 6.1.** If the eventual active set is incomplete, the finite number of switches leaves an infinite terminal interval. A violation there would force a new contact. Thus the terminal set is a fixed point and contains the least one. This argument cannot be applied to the last recorded event of an arbitrary finite simulation.
+
+**Theorem 6.2.** The lower inclusion is independent of the cone. For the reverse inclusion use the terminal complement's witness against the largest permitted outside inputs, including contributions from nodes still resting. The guard slope condition implies pre-fold location in the allowed domain. Under the weaker hypothesis only one cone-valid witness is needed. An empty complement makes the upper inclusion automatic. Marginal witnesses rely on the strict finite-time argument of Theorem 4.2.
+
+**Global deadline (20).** The first incomplete algebraic round has all earlier rounds present in the actual active set. Monotonicity therefore preserves at least one residual of size $r_*$. Inverse row sums are at most $1/\kappa$ and the selected diagonal is at least $1/M_J$, so the normalised weight is at least $\kappa/M_J$. Even an unrelated next event consumes one of at most $n$ switches. The bound ends once the guaranteed set has been reached. The revision distinguishes the full box width from a tighter bound using current state. A near-zero residual can make the bound unusable.
+
+**Corollary 6.3.** The pre-fold witness protects the same coordinates in the later-guard system because the outside plateaus bound both. This does not order the two ODE trajectories. A nonpositive safe displacement invalidates the full-network construction. Expanding the root gives half the square root of $\varepsilon D_i$ to leading order for fixed $D_i$.
+
+**Corollary 6.4.** A fixed strictly pre-fold witness gives finitely many positive slopes. Their minimum allows one sufficiently small rate. No uniform rate over a varying network follows. For the slack argument, clipping decreases incoming displacement and loses at most the maximum restoring slope on the nonnegative interval times the clipping distance.
+
+**Theorem 6.5.** For the contradiction argument use the smooth, unlatched equation up to contact. Precompactness follows from the box and the fixed positive rate. On the omega-limit set constant energy forces zero velocity, and invariance then forces the fold equilibrium. The stable focus rotates in a real linear chart, so any approaching nonstationary orbit crosses the line through that equilibrium. A tangency at the threshold would reach the equilibrium in finite time, contrary to uniqueness. Transversality and continuous dependence give an open subcritical interval. This does not prove monotonicity of the whole numerical bisection classification or a general scaling law. The focus argument does not cover the repeated real eigenvalue at $\varepsilon=4D$.
+
+## Uncertainty and numerical claims
+
+**Theorem 7.1.** The row support function must include diffusive self-loss. For a neighbour below the proposed witness, the smaller weight is more adverse. A uniform shear chosen using the upper rate and row bounds works for all smaller positive rates because the required right-hand side increases in both parameters. The witness set for fixed coalition is convex on the pre-fold branch. The revision states positivity of the rate and finite-interval bounds for the mismatch input. Time-varying weights require a fixed reference and a fixed shear.
+
+**Theorem 7.2.** The integrated inequality is correct conditional on a valid box. A lower bound on cumulative input alone cannot bound the terminal slow variable. For example, on a fixed window concentrate mass $M$ in the final $M^{-2}$ units. The slow variable can gain order $M$ while displacement changes by order $1/(M\varepsilon)$ at fixed positive rate. No common upper endpoint bound follows as $M$ grows. The revision explicitly requires bounds covering the actual trajectory, including its starting state. The deficit enters once and the projected margin must stay strictly positive. With uncertain coupling the perturbation must include the change to the diagonal as well as the neighbour input.
+
+**Proposition 8.1.** With both seed edges always present, the four values are 0, 0, 0 and 1. The marginal gain increases from 0 to 1. The strict interval for seed amplitude is nonempty because $g(c)>0$. Deleting an unselected edge would change the loss and invalidate that comparison. No complexity or approximation-hardness theorem follows.
+
+**Section 8.5 and Appendix A.** The residual estimator requires the approximate fixed point in the iteration box. The tangent certificate instead allows any point in the signed box if the Jacobian and residual are evaluated at that same point. Partial positive signs allow safe progress by monotonicity, without establishing a complete parallel round. A numerical zero alone cannot certify termination. The operation count assumes sparse storage and given iteration counts. It does not bound exact sign-decision cost.
+
+## Reproducible challenges
+
+Run `OPENBLAS_NUM_THREADS=1 python review_checks.py`. The independent feasibility check uses the increasing map $x_i\mapsto x_i+R_i(x)/g_i'(0)$ from zero on a candidate coalition, with all outsiders at plateau. Its diagonal derivative is nonnegative by concavity and its off-diagonals are nonnegative. Every feasible upper witness therefore bounds every iterate up to the first cap excess. For acceptance the code evaluates strict inequalities directly at a slightly enlarged vector. Ambiguous cases raise an error. The test examined 1,116 nonempty coalitions (12 graphs, three guards and 31 subsets each). All 36 unions matched the predicted protected sets. This checks a separate implementation path with floating-point tolerances.
+
+At 1.25× the Radau challenge matched all 13 contacts. At 1.50×, two Radau settings missed nodes 8 and 9 by the horizon. The tightest tested BDF and Radau runs recovered 17 and differed by about 0.00054 in last contact time. This is evidence of solver sensitivity. The cause has not been isolated. The model lower bound at this scale guarantees only two recipients. Neither the last time nor the eventual set is rigorously enclosed by the simulations.
