@@ -7,10 +7,11 @@ A collection of mathematical investigations, proof attempts, preprints and repro
 | Problem | Status |
 | --- | --- |
 | [Erdős problem 307](erdos-307/) | Proposed counting bound; awaiting independent review. Existence remains open. |
+| [Finite-rate Epileptor cascades](finite-rate-epileptor-cascades/) | Research draft; proposed reachability and containment theorems, awaiting independent review. |
 
 ## Python environment
 
-Install [uv](https://docs.astral.sh/uv/), then run `uv sync --locked` from the repository root. The current checks require only the Python standard library.
+Install [uv](https://docs.astral.sh/uv/), then run `uv sync --locked` from the repository root. The Erdős checks use only the Python standard library. The Epileptor experiments have [separate scientific Python requirements](finite-rate-epileptor-cascades/#reproduce-the-experiments).
 
 To reproduce the Erdős 307 checks:
 

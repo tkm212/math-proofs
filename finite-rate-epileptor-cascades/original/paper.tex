@@ -1,0 +1,464 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype,enumitem,hyperref,fancyhdr,xcolor,geometry}
+\geometry{margin=25mm,headheight=15pt}
+\definecolor{ink}{HTML}{184F63}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Finite-rate seizure cascades in heterogeneous Epileptor networks},pdfsubject={Mathematical neuroscience research manuscript}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{Finite-rate seizure cascades}}\fancyhead[R]{\small Research manuscript}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\A}{\mathcal A}\newcommand{\C}{\mathcal C}\newcommand{\Pp}{\mathcal P}\newcommand{\V}{\mathcal V}\newcommand{\one}{\mathbf 1}\newcommand{\eps}{\varepsilon}\newcommand{\diag}{\operatorname{diag}}\newcommand{\supp}{\operatorname{supp}}
+\setlist{nosep,leftmargin=*}\allowdisplaybreaks[2]
+\begin{document}
+\begin{titlepage}
+\noindent\textcolor{ink}{\small MATHEMATICAL NEUROSCIENCE\quad /\quad RESEARCH MANUSCRIPT}\par\vspace{1.35cm}
+{\Huge\bfseries Finite-rate seizure cascades in\\ heterogeneous Epileptor networks\par}
+\vspace{.55cm}{\Large Exact reachability before the fold, dual certificates beyond it, and robust containment under uncertain coupling\par}
+\vspace{.8cm}\hrule\vspace{.6cm}
+Which regions must reach a prescribed threshold under sustained input, which remain protected, and how does the answer depend on the time scale of the dynamics?
+\vspace{.65cm}
+\begin{abstract}
+How can a network of individually resting neural masses recruit itself into a spatially extensive seizure, and when can such a cascade be ruled out without integrating the network equations? We establish a finite-rate reachability theory for the established two-dimensional, permittivity-coupled Epileptor with an explicit progressive recruitment rule. A diagonal shear of the slow variables produces an order-preserving system on a region whose distance from the fast fold is quantified by the time-scale ratio and incoming coupling. On this region, the entire set of eventually recruited nodes is exactly the complement of the largest feasible protected coalition, characterised by convex inequalities. A contracting, clipped inverse map computes this set in at most $n$ activation rounds. Outside the order-preserving region, an exact momentum-like identity yields separating hyperplanes with strictly positive integrated drift. These certify finite-time contact with the fold and with a post-fold surface without assuming normal hyperbolicity, monotone trajectories or a singular limit. We prove that the static fold threshold is not a sufficient safety condition at finite rate, even for a single recipient. The two methods give an enclosure of the finite-rate cascade, a quantitative limit under strict subfold protection, and conservative certificates under interval connectome uncertainty and bounded oscillatory outputs. Synthetic 6- and 160-recipient experiments and 36 random-network stress tests illustrate the results, including a source-synergy counterexample to submodularity. These results concern guard reachability and conditional recruitment, not observed ictal activity or clinical efficacy. They provide a falsifiable mathematical framework for distinguishing safe, forced and unresolved propagation in a virtual brain twin.
+\end{abstract}
+\vfill\noindent\textbf{Keywords:} Epileptor; hybrid dynamical systems; monotone systems; convex duality; seizure propagation; singular perturbation; reachability; Virtual Epileptic Patient.
+\par\vspace{.4cm}\noindent 29 November 2026\quad\textbullet\quad Research draft; not independently refereed.\\ No patient data used. Priority is not established by the focused literature review.
+\end{titlepage}
+\tableofcontents\clearpage
+\section{Problem, contribution and scientific scope}
+The Epileptor models seizure onset and termination through interactions between fast activity and a slow permittivity variable \cite{jirsa}. Coupling through this slow variable allows activity in one region to recruit other regions \cite{proix14}. The Virtual Epileptic Patient (VEP) framework uses individual structural connectivity to model how seizures spread \cite{vep,proix17}. Here we ask which regions reach a prescribed threshold when each recruited region maintains a sustained output. We follow the cascade beyond the first contact and retain a positive time-scale ratio throughout.
+
+Three distinctions are essential. (i) A local stability eigenvalue is not a finite-amplitude basin or propagation margin. (ii) The existence of a stationary subfold equilibrium need not prevent a finite-rate transient from reaching the fold. (iii) First contact with a fold, or even passage beyond it, is not an observation of seizure oscillations. We analyse a specified dynamical model with progressive activation, and also give conditional statements for systems whose outputs satisfy prescribed envelopes. The progressive rule represents persistent ictal drive only on a chosen observation interval. It is not a proposed model of seizure termination or recurrence.
+
+\subsection{Relation to prior work and intended advance}
+The phenomenological Epileptor and the onset/offset taxonomy were established by Jirsa et al.\ \cite{jirsa,saggio}. Proix et al.\ introduced permittivity coupling and studied recruitment \cite{proix14}; their later work uses the two-dimensional model and a linear stability analysis with individual connectivity \cite{proix17}. Whole-brain propagation and termination can also involve distinct cortical wavefront and discharge mechanisms \cite{proix18}. Critical transitions and restraint by diffusive coupling are already demonstrated in Epileptor networks \cite{critical}. More recent work on multiclass Epileptors investigates how recruitment varies by dynamotype \cite{karosas}. The present paper is therefore not a claim to discover seizure cascades, protective coupling, fold dynamics or progressive threshold networks. Classical cascade theory \cite{watts}, monotone dynamical systems \cite{smith} and convex optimisation \cite{boyd} provide important antecedents.
+
+Our candidate contribution is the following conjunction of results for the Epileptor's continuous-state dynamics:
+\begin{enumerate}
+\item An explicit finite-$\eps$ invariant-order construction, giving exact guard reachability on a parameter-dependent region, rather than a leading-order reduction.
+\item A protected-coalition theorem: a nonlinear, continuous-state progressive cascade is exactly computed by a finite graph closure of contracting equilibrium problems. This is not a model with an assumed local threshold on the number of active neighbours: subthreshold states throughout the network contribute to recruitment.
+\item A dual drift identity and a constructive separating vector giving forced contact in finite time, including at the fold and at a post-fold surface where the fast critical manifold is repelling. No monotonicity assumption is needed for this direction.
+\item A finite-rate sandwich, a rigorous counterexample to static fold safety, and uncertainty-aware extensions incorporating cumulative source activity. The mathematics indicates when a model can certify, and when it must abstain.
+\end{enumerate}
+The focused literature comparison does not establish an exhaustive novelty claim. The strongest research claim is the combination of the shear, protected-coalition equivalence, and separating drift, not the underlying standard fixed-point or comparison principles individually.
+
+\section{Model, guards and admissible outputs}
+\subsection{Derivation in displacement coordinates}
+On the negative branch of the fast Epileptor ensemble, setting the fast derivatives in the equations of Jirsa et al.\ \cite{jirsa} to zero gives $z=h(x)=4.1-x^3-2x^2$. Its left fold is $x_f=-4/3$, where $h'(x_f)=0$ and $h''(x_f)=4$. In the original $(x_1,y_1)$ fast ensemble the trace is $-3x^2+6x-1<0$ on $x\le x_f$ and determinant $3x^2+4x>0$ on $x<x_f$. We use the established scalar-fast, scalar-slow reduction \cite{proix17} (not the entire fast ensemble):
+\begin{equation}
+ \eps x_i'=h(x_i)-z_i,\qquad z_i'=4(x_i-\theta_i)-z_i-\sum_j b_{ij}(x_j-x_i),\label{eq:original}
+\end{equation}
+with slow time $s=t/\tau_0$, $\eps=1/\tau_0>0$, directed effective weights $b_{ij}=K C_{ij}\ge0$, and $b_{ii}=0$. No delay, fast coupling or noise is assumed in this equation. Choose resting reference coordinates $r_i<x_f$ for recipients, with $z_i^*=h(r_i)$; for seed regions choose a reference $r_j$. The parameters satisfy the reference balance
+\[4(r_i-\theta_i)=h(r_i)+\sum_j b_{ij}(r_j-r_i).\]
+This must be checked by fitting a resting equilibrium or calibrating $\theta_i$ to a chosen $r_i$, rather than assuming that every fitted model possesses such an equilibrium.
+
+Put $u_i=x_i-r_i$, $w_i=h(r_i)-z_i$, and define
+\begin{align}
+ W_i(u)&=h(r_i)-h(r_i+u)=(3r_i^2+4r_i)u+(3r_i+2)u^2+u^3,\\
+ W_i'(u)&=3(r_i+u)^2+4(r_i+u),\\
+ W_i''(u)&=6(r_i+u)+4.\label{eq:derivs}
+\end{align}
+Let $N=\{1,\ldots,n\}$ be the recipient set and $S$ a disjoint set of externally driven seeds. Write $B=(b_{ij})_{i,j\in N}$, $D_i=4+\sum_{j\in N\cup S}b_{ij}$, $D=\diag(D_i)$. For a resting recipient let $v_j=u_j$ when $j$ is still resting; otherwise $v_j$ is a prescribed output displacement. Then the exact transformed equations, while $i$ is resting, are
+\begin{equation}
+ \eps u_i'=w_i-W_i(u_i),\qquad w_i'=-w_i-D_i u_i+\sum_{j\in N\cup S}b_{ij}v_j.
+ \label{eq:core}
+\end{equation}
+The term $4$ and the self-loss $\sum_j b_{ij}$ are retained after recruitment; activating a node changes its output, not the anatomical weight or the diagonal term. Omitting this distinction would falsely turn diffusive restraint into purely excitatory drive.
+
+\subsection{Progressive model and surfaces}
+\begin{definition}[Guard model]\label{def:hybrid}
+Choose $0<c_i\le -2/3-r_i$ and plateau outputs $a_i\ge c_i$ for $i\in N$. Initially $u_i=w_i=0$ for all recipients. Seeds output constant $a_j\ge0$. A recipient evolves according to \eqref{eq:core} until first contact $u_i=c_i$, when it is recorded as recruited and its output is set to the constant $a_i$ for the remainder of the experiment. Its differential equations are no longer integrated. All simultaneous contacts are activated together. There is no reset of other states. Denote by $A_\eps(c)$ the set of recipients contacting their guards in finite time. In applications to finite episodes the time horizon is stated separately.
+\end{definition}
+There are at most $n$ switches. Smoothness between switches and the boundedness proved below give a well-defined hybrid trajectory up to and including all finite contacts. Plateaus are a deliberately explicit closure of the model, chosen to be no smaller than the guard displacement. Without persistence of increased output, the exact cascade theorem cannot be interpreted as a theorem about real seizures.
+
+Three choices of guard have different meanings: (a) a pre-fold guard $r_i+c_i<x_f$; (b) the fast fold $c_i^f=x_f-r_i$; (c) a post-fold guard, e.g. $r_i+c_i=-1$, still within the negative branch of the Epileptor. A post-fold contact is stronger than approach to the fold along a given trajectory, but the progressive models with different guards are distinct, since their outputs switch at different times.
+
+\subsection{A common bounded domain}
+\begin{lemma}[Rectangle up to the next contact]\label{lem:box}
+Assume the guard model. There is $L>0$ such that, at every time a recipient remains resting,
+\[ -L\le u_i\le c_i,\qquad \ell_i:=W_i(-L)\le w_i\le H_i:=F_i+D_iL,\quad F_i=\sum_{j\in N\cup S}b_{ij}a_j.\]
+The same assertion holds for arbitrary outputs of active nodes and seeds in $[-M,a_j]$ with $L\ge M$, if $L$ is chosen using the sum of all incoming weights in the lower-face inequality below.
+\end{lemma}
+\begin{proof}
+For the constant-plateau model choose $L$ so that $-W_i(-L)-D_ic_i-L\sum_{j\in N}b_{ij}\ge0$. Such an $L$ exists because $-W_i(-L)$ grows cubically. At $w_i=\ell_i$, the slow derivative is nonnegative by this inequality; at $w_i=H_i$ it is nonpositive because every output is at most $a_j$ and $u_i\ge-L$. At $u_i=-L$, the fast derivative is nonnegative. The upper face $u_i=c_i$ is an exit/activation face, not a claimed invariant face. In the arbitrary-output case replace $\sum_{j\in N}b_{ij}$ by $\sum_{j\in N\cup S}b_{ij}$. The remaining states are continuous through switches, so the bounds persist. Standard first-exit arguments (or the inward-face criterion for a rectangular set) justify these inequalities even at tangencies. Initial states lie in the box.
+\end{proof}
+For all $u\in[-L,c_i]$, $W_i''(u)\le0$ by \eqref{eq:derivs}, and $W_i'(u)\ge-4/3$. Define $g_i(u)=W_i(u)+D_i u$. It is concave and strictly increasing, with
+\begin{equation}
+ g_i'(u)\ge D_i-4/3\ge\sum_{j\in N}b_{ij}+8/3.\label{eq:dominance}
+\end{equation}
+This strict row dominance, which persists beyond the fast fold, drives the static algorithm. It does \emph{not} by itself imply dynamical order preservation or absence of overshoot.
+
+\section{The static cascade and the protected coalition}
+For an active set $A\subseteq N$, put $I=N\setminus A$, $B_I=(b_{ij})_{i,j\in I}$ and $f_i^A=\sum_{j\in S\cup A}b_{ij}a_j$. All $D_i$ stay fixed. For a vector $q$ indexed by $I$, set
+\begin{equation}
+ R_i^A(q)=f_i^A+(B_Iq)_i-g_i(q_i).\label{eq:residual}
+\end{equation}
+A feasible barrier is $0\le q\le c_I$ with $R^A(q)\le0$. Each component of $R^A$ is convex, hence feasibility is a convex problem even when the guard extends beyond the fast fold. This differs from an equilibrium calculation: inequalities permit slack, and the protected coalition is not necessarily the entire unrecruited network.
+
+\begin{lemma}[Clipped inverse and feasibility]\label{lem:clip}
+For $I\ne\varnothing$ define
+\begin{equation}
+ (T_Aq)_i=g_i^{-1}\!\left(\min\{g_i(c_i),f_i^A+(B_Iq)_i\}\right),\quad 0\le q\le c_I,\label{eq:clip}
+\end{equation}
+where the inverse is restricted to $[0,c_i]$. Then $T_A$ is isotone and a contraction in the maximum norm, with constant at most
+\[ \rho=\max_{i\in I}\frac{\sum_{j\in I}b_{ij}}{D_i-4/3}<1.\]
+There is a unique fixed point $q^A$. Its residual is nonnegative and is zero except at clipped coordinates $q_i^A=c_i$. A feasible barrier exists if and only if $R^A(q^A)=0$.
+\end{lemma}
+\begin{proof}
+The inverse is Lipschitz with constant $1/(D_i-4/3)$ by \eqref{eq:dominance}; clipping is nonexpansive. Nonnegativity of $f^A$ ensures the argument is in the inverse domain. Banach's theorem gives the fixed point. Equation \eqref{eq:clip} gives the residual sign. For any feasible barrier $p$, $T_Ap\le p$; iteration from zero gives $q^A\le p$. If a coordinate has $R_i^A(q^A)>0$, then $q_i^A=c_i=p_i$, and positivity of $B_I$ implies $R_i^A(p)\ge R_i^A(q^A)>0$, a contradiction. Conversely a zero residual gives feasibility.
+\end{proof}
+\begin{lemma}[Signed feasibility is no weaker]\label{lem:signed}
+A feasible $q\in[-L,c_I]$ for \eqref{eq:residual} must be nonnegative.
+\end{lemma}
+\begin{proof}
+If $q_i=\min_jq_j<0$, then $W_i(q_i)<0$ since $r_i+u<x_f$ for $u\le0$ and $W_i(0)=0$. Thus $g_i(q_i)<D_i q_i$, whereas $f_i^A+(B_Iq)_i\ge(\sum_{j\in I}b_{ij})q_i>D_iq_i$ by $D_i>\sum_{j\in I}b_{ij}$. This contradicts feasibility.
+\end{proof}
+
+\begin{definition}[Algebraic closure]\label{def:closure}
+Let $V(A)=\{i\in I:R_i^A(q^A)>0\}$, with $V(N)=\varnothing$. Starting at $A_0=\varnothing$, set $A_{k+1}=A_k\cup V(A_k)$. Stop when $V(A_k)=\varnothing$. Call the terminal set $\C(c)$.
+\end{definition}
+There are at most $n$ nonempty rounds. The word ``round'' does not mean simultaneous physical onset; events in a round may occur at very different times.
+
+\begin{theorem}[Largest protected coalition and least closure]\label{thm:closure}
+Assume $a_i\ge c_i$. The map $A\mapsto A\cup V(A)$ is isotone in set inclusion; the closure is its least fixed point. Call $P\subseteq N$ protected if
+\begin{equation}
+ 0\le q\le c_P,\qquad \sum_{j\in S\cup(N\setminus P)}b_{ij}a_j+\sum_{j\in P}b_{ij}q_j\le g_i(q_i)\quad(i\in P)\label{eq:protect}
+\end{equation}
+for some $q$. The empty set is protected. The union of all protected sets is itself protected, equals $N\setminus\C(c)$, and is the unique largest protected coalition. Consequently $i\in\C(c)$ if and only if no protected coalition contains $i$.
+\end{theorem}
+\begin{proof}
+Take $A\subseteq A'$ and compare the clipped iterations from zero for the two active sets. Coordinates of $q^A$ removed in $A'$ are replaced in the input by $a_j\ge c_j\ge q_j^A$. Induction gives $q^{A'}_i\ge q^A_i$ on $N\setminus A'$. If $i\in V(A)\setminus A'$, its new fixed coordinate is again $c_i$, and its residual cannot decrease. This proves isotonicity and, by finite induction, the least-fixed-point assertion.
+
+If $P$ is protected and disjoint from $A_k$, a witness $p$ bounds $q^{A_k}$ on $P$: iterate from zero, replacing any input from outside $P$ by its larger plateau. If $i\in P\cap V(A_k)$, then $q_i^{A_k}=c_i=p_i$, and the residual for \eqref{eq:protect} at $p$ is at least $R_i^{A_k}(q^{A_k})>0$, impossible. Induction makes $P$ disjoint from $\C(c)$. At termination, the complement of the closure has a zero-residual fixed point, by Lemma \ref{lem:clip}; it is protected. This proves maximality, the union statement and the equivalence.
+\end{proof}
+This theorem gives a discrete closure representation of a continuous equilibrium obstruction. It includes the full subthreshold interaction graph, rather than an arbitrary number-of-neighbours threshold. If a source drive $f$ grows componentwise, the iteration and closure are isotone in that drive. In particular, for a single recipient $i$, the set of sustained amplitude parameters $\alpha\ge0$ for which $i$ is algebraically protected is a downward interval: for each protected coalition containing $i$ the largest permissible $\alpha$ is a convex optimisation value (possibly infinite or with empty feasible set). Taking the union of these intervals gives a source-conditioned cascade threshold, computable by bisection using the closure instead of enumeration of all coalitions. For finite thresholds the endpoint is included by compactness of $q$ and the finite number of coalitions.
+
+\section{An exact finite-rate theorem before the fold}
+\subsection{A shear that restores cooperative dynamics}
+The two-dimensional equations are not cooperative in $(u,w)$: $\partial w_i'/\partial u_i=-D_i<0$ and $\partial u_i'/\partial w_i>0$. Invoking ordinary monotone system comparison without addressing this sign would be incorrect. The following condition resolves the difficulty without an asymptotic approximation.
+
+\begin{lemma}[Finite-rate order cone]\label{lem:shear}
+Suppose $0\le q_i<x_f-r_i$ and
+\begin{equation}
+ W_i'(q_i)\ge \eps+2\sqrt{\eps D_i}.\label{eq:cone}
+\end{equation}
+Then on $u_i\le q_i$ the change of coordinates $y_i=w_i-\beta_i u_i$, with $\beta_i=\sqrt{\eps D_i}$, makes the resting system cooperative (all off-diagonal derivatives nonnegative), and $W_i(q_i)-\beta_iq_i\ge0$.
+\end{lemma}
+\begin{proof}
+In the new coordinates,
+\begin{align}
+ u_i'&=\eps^{-1}(y_i+\beta_i u_i-W_i(u_i)),\
+ y_i'&=-y_i-(D_i+\beta_i)u_i+\sum_j b_{ij}v_j-\frac{\beta_i}{\eps}(y_i+\beta_i u_i-W_i(u_i)).\label{eq:shear}
+\end{align}
+The potentially negative off-diagonal derivative is
+\[ \frac{\partial y_i'}{\partial u_i}=-(D_i+\beta_i)+\frac{\beta_i}{\eps}(W_i'(u_i)-\beta_i).\]
+Since $W_i'$ decreases until the fold, $W_i'(u_i)\ge W_i'(q_i)$. Substitution of \eqref{eq:cone} gives nonnegativity. All other off-diagonal derivatives are $b_{ij}$, $1/\eps$ or zero. The last assertion follows by integrating $W_i'\ge W_i'(q_i)>\beta_i$ on $[0,q_i]$.
+\end{proof}
+The condition is sharp within this one-parameter shear family: a positive $\beta$ satisfying $\beta(m-\beta)\ge\eps(D+\beta)$ exists precisely when $m\ge\eps+2\sqrt{\eps D}$. This follows by maximizing the quadratic $-\beta^2+(m-\eps)\beta-\eps D$. It is not claimed to be necessary for all possible invariant sets or coordinate changes.
+
+\begin{theorem}[Finite-rate protected barrier]\label{thm:barrier}
+Let $P$ possess a witness $q$ in \eqref{eq:protect}, and suppose \eqref{eq:cone} holds at each $q_i$, $i\in P$. Even if outputs of all nodes outside $P$ are arbitrary locally bounded functions bounded above by their plateau values, no $i\in P$ reaches $c_i$ in finite time from rest, provided its equation remains \eqref{eq:core} until contact.
+\end{theorem}
+\begin{proof}
+Write $Y_i=W_i(q_i)-\beta_i q_i$. Consider the upper order interval $u_i\le q_i$, $y_i\le Y_i$ on $P$. At the face $u_i=q_i$, $u_i'\le0$. At the face $y_i=Y_i$, cooperation from Lemma \ref{lem:shear} implies that $y_i'$ is at most its value at $(q,Y)$ and outside outputs at plateau, namely the left side of \eqref{eq:protect} minus $g_i(q_i)$, which is nonpositive. Thus the region is forward invariant until a first contact, by the inward-face criterion, with local boundedness ensuring the argument on each finite time interval. Rest belongs to this interval by the last statement of Lemma \ref{lem:shear}. If $q_i<c_i$, invariance is sufficient. If $q_i=c_i>0$, then while $u_i\le q_i$,
+\[ u_i'\le \eps^{-1}[W_i(q_i)-W_i(u_i)-\beta_i(q_i-u_i)]\le K_i(q_i-u_i)\]
+for a finite local Lipschitz constant on the bounded trajectory over any finite interval. Hence $q_i-u_i(s)\ge q_i e^{-K_i s}>0$. A first contact is impossible, including the equality case. The argument is valid for measurable bounded inputs by the integral form of the comparison argument.
+\end{proof}
+This is a finite-time statement about the original two-dimensional system: no replacement of $w$ by $W(u)$ was made. The cone may be used at the actual protective witness $q$, not necessarily at the prescribed contact guard.
+
+\section{A dual drift theorem valid at and beyond the fold}
+At the fold, $W_i'\to 0$ and the critical manifold loses normal hyperbolicity. The following identity avoids inverting $W_i$.
+\begin{lemma}[Exact drift identity]\label{lem:drift}
+On an interval with a fixed resting set $I$, define $p_i=w_i+\eps u_i$. Then
+\begin{equation}
+ p_i'=R_i^A(u)\quad(i\in I).\label{eq:drift}
+\end{equation}
+In the bounded rectangle of Lemma \ref{lem:box}, $\ell_i-\eps L\le p_i\le H_i+\eps c_i$.
+\end{lemma}
+\begin{proof}
+Add $\eps u_i'=w_i-W_i(u_i)$ to $w_i'$ in \eqref{eq:core}. The cancellation of $w_i$ gives \eqref{eq:drift}. The bounds follow immediately from the rectangle.
+\end{proof}
+The quantity $p_i$ is an auxiliary mathematical coordinate; no biological interpretation as a literal conserved momentum is intended.
+
+\begin{theorem}[Convex separation and finite-time contact]\label{thm:dual}
+For $I\ne\varnothing$, let $Q=\prod_{i\in I}[-L,c_i]$ and let $\Delta_I=\{\lambda\ge0:\one^T\lambda=1\}$. Define
+\begin{align}
+ \delta_A&=\min_{q\in Q}\max_{i\in I} R_i^A(q)\label{eq:minimax}\\
+ &=\max_{\lambda\in\Delta_I}\left\{\lambda^Tf^A+\sum_{j\in I}\min_{q_j\in[-L,c_j]}\big[(B_I^T\lambda)_j q_j-\lambda_j g_j(q_j)\big]\right\}.\label{eq:dual}
+\end{align}
+If and only if $V(A)\ne\varnothing$, $\delta_A>0$. For every $\lambda\in\Delta_I$ with $\lambda^T R^A(q)\ge d>0$ for all $q\in Q$, an interval of constant plateaus with no additional guard contact cannot last longer than
+\begin{equation}
+ T_A(\lambda,d)=\frac{\sum_{i\in I}\lambda_i[H_i-\ell_i+\eps(c_i+L)]}{d}.\label{eq:timebound}
+\end{equation}
+The conclusion is valid for pre-fold, fold and post-fold guards in Definition \ref{def:hybrid}, without any condition \eqref{eq:cone}.
+\end{theorem}
+\begin{proof}
+The maximum of the residual components is continuous and convex on the compact box $Q$. It equals $\max_{\lambda\in\Delta_I}\lambda^TR^A(q)$. This expression is convex in $q$ and linear in $\lambda$; the compact convex minimax theorem \cite{sion} interchanges min and max. The remaining minimisation is separable, proving \eqref{eq:dual}. Alternatively, this is the Lagrange dual of the epigraph convex problem. All optima exist. Lemmas \ref{lem:clip} and \ref{lem:signed} show that feasibility is equivalent to $V(A)=\varnothing$, and compactness makes the minimum strictly positive when infeasible.
+
+On an event-free interval, Lemma \ref{lem:drift} gives $(\lambda^Tp)'\ge d$. Its total possible increase is at most the numerator in \eqref{eq:timebound}. Integration proves the bound. No monotonicity, quasi-equilibrium approximation or eigenvalue argument has entered this proof.
+\end{proof}
+The dual also admits a particularly useful constructive solution. There is no need to solve the full max-min problem to obtain a witness of strict infeasibility.
+\begin{theorem}[Explicit adjoint separator]\label{thm:adjoint}
+Let $q=q^A$ be the clipped fixed point, $R=R^A(q)$, and $i\in V(A)$. Define
+\begin{equation}
+ J=\diag(g_j'(q_j))_{j\in I}-B_I,\qquad \mu=J^{-T}e_i,\qquad \lambda=\mu/(\one^T\mu).\label{eq:adjoint}
+\end{equation}
+Then $\lambda\in\Delta_I$ and, for all $v\in Q$,
+\begin{equation}
+ \lambda^T R^A(v)\ge \frac{\mu^T R+c_i-v_i}{\one^T\mu}\ge\frac{\mu^T R}{\one^T\mu}>0.\label{eq:separation}
+\end{equation}
+In particular $d=\lambda^TR$ is an admissible margin for \eqref{eq:timebound}.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:dominance}, $J$ is a strictly row diagonally dominant nonsingular $M$-matrix: writing $J=G(I-G^{-1}B_I)$ with $G=\diag(g_j'(q_j))$, the Neumann series for the inverse is nonnegative, and the diagonal entries of the inverse are positive. Hence $\mu\ge0$, $\mu_i>0$. By concavity of each $g_j$,
+\[R^A(v)\ge R-J(v-q).\]
+Multiplying by $\mu^T$ and using $\mu^T J=e_i^T$ gives \eqref{eq:separation}, since $q_i=c_i$ and $R\ge0$ with $R_i>0$.
+\end{proof}
+The adjoint is nonnegative and can be computed with a sparse transpose solve. Its support identifies the coordinates whose continuous subthreshold displacement helps certify a network obstruction. It is a mathematical witness of forced contact, not a claim that the coordinate with the largest adjoint weight is the next to activate.
+
+\begin{remark}[A time-average interpretation]
+For a bounded trajectory with constant $A$ and no contact, averaging \eqref{eq:drift} over $[0,T]$ gives mean residual tending to zero. By Jensen's inequality, $R^A(\bar u_T)\le\overline{R^A(u)}$. A convergent subsequence of $\bar u_T$ therefore gives a feasible point. This provides an independent qualitative proof of the obstruction; the dual argument makes it quantitative and gives a constructive witness.
+\end{remark}
+
+\section{Exact cascade, finite-rate sandwich and fold overshoot}
+\begin{theorem}[Necessary cascade for every finite rate]\label{thm:lower}
+For every $\eps>0$ and guard in Definition \ref{def:hybrid},
+\begin{equation}
+ \C(c)\subseteq A_\eps(c).\label{eq:lower}
+\end{equation}
+\end{theorem}
+\begin{proof}
+There are finitely many switches. Let $A=A_\eps(c)$ be the final active set (after the last finite contact, or empty if none occur). If $V(A)\ne\varnothing$, Theorem \ref{thm:dual} forces another finite contact, a contradiction. Thus $A$ is a fixed point of the algebraic closure map. The least-fixed-point property in Theorem \ref{thm:closure} proves \eqref{eq:lower}.
+\end{proof}
+\begin{theorem}[Exact finite-rate cascade]\label{thm:exact}
+Suppose every guard satisfies $W_i'(c_i)\ge\eps+2\sqrt{\eps D_i}$. Then
+\begin{equation}
+ \boxed{A_\eps(c)=\C(c)=N\setminus\bigcup\{P:P\text{ satisfies }\eqref{eq:protect}\}.}\label{eq:exact}
+\end{equation}
+More generally, equality holds whenever the largest protected coalition has a witness satisfying \eqref{eq:cone}, even if the other guards do not satisfy that condition.
+\end{theorem}
+\begin{proof}
+The lower inclusion is Theorem \ref{thm:lower}. The complement of $\C(c)$ is protected. Its witness satisfies the cone condition under either hypothesis, since $W_i'$ decreases on the pre-fold branch. Theorem \ref{thm:barrier} prevents every member of that coalition from contacting its guard. This is the reverse inclusion.
+\end{proof}
+\paragraph{A finite-horizon, non-enumerative bound.} Let $r_*>0$ be the minimum of the positive residuals at nodes selected in the nonempty algebraic rounds (if there are none, the following conclusion is vacuous). Let $\kappa=8/3$, $M_J=\max_i g_i'(0)$ (valid on $[0,c_i]$), and $M_p=\max_i[H_i-\ell_i+\eps(c_i+L)]$. At any active set $A$ not containing $\C(c)$, take the first algebraic round not already contained in $A$. By the monotonicity argument of Theorem \ref{thm:closure}, an unactivated selected node $i$ has residual at least $r_*$. The $M$-matrix $J$ at this new fixed point satisfies $J\one\ge\kappa\one$. Therefore $J^{-1}\one\le\one/\kappa$, and $(J^{-1})_{ii}\ge1/J_{ii}\ge1/M_J$. The adjoint separator at $i$ obeys $\lambda_i\ge\kappa/M_J$, so its margin is at least $\kappa r_*/M_J$. At most $n$ further contacts occur, and Theorem \ref{thm:dual} yields the explicit worst-case deadline
+\begin{equation}
+ T_{\rm all}\le \frac{n M_p M_J}{\kappa r_*}\label{eq:globaltime}
+\end{equation}
+by which all of $\C(c)$ must have been contacted, while constant plateaus persist. This is conservative; using the actual current-state bound in \eqref{eq:timebound} is preferable in event-driven computation. The estimate diverges as a strictly positive residual tends to zero, as one should expect for near-threshold certificates. It bounds completion of the guaranteed subset, not necessarily all actual contacts.
+
+\subsection{Enclosure across the fold}
+For fixed plateaus no smaller than both sets of guards, if $c\le \tilde c$ then $\C(\tilde c)\subseteq\C(c)$. Indeed any protected set for $c$ remains protected for $\tilde c$, by the same witness. Define the adaptive safe surface $x_i^s$ by $3(x_i^s)^2+4x_i^s=\eps+2\sqrt{\eps D_i}$ on the left of the fold:
+\begin{equation}
+ x_i^s=\frac{-4-\sqrt{16+12(\eps+2\sqrt{\eps D_i})}}{6},\qquad c_i^s=x_i^s-r_i.\label{eq:safe}
+\end{equation}
+This requires $c_i^s>0$. If a node's reference already violates the cone condition, the full-network upper enclosure below is unavailable without restricting to a different protected coalition.
+\begin{corollary}[Fold sandwich]\label{cor:sandwich}
+Assume $0<c_i^s<c_i^f$ for every node. Then
+\begin{equation}
+ \boxed{\C(c^f)\subseteq A_\eps(c^f)\subseteq\C(c^s).}\label{eq:sandwich}
+\end{equation}
+For a post-fold guard $c^p\ge c^f$ in the allowed negative-branch interval, $\C(c^p)\subseteq A_\eps(c^p)$ and $\C(c^p)\subseteq\C(c^f)$. Also $A_\eps(c^p)\subseteq\C(c^s)$ under the same plateau assumptions.
+\end{corollary}
+\begin{proof}
+The lower inclusions follow from Theorem \ref{thm:lower}. The maximal protected coalition for $c^s$ has a witness at or below $c^s$ and hence satisfies the finite-rate cone condition. In the fold (or post-fold) model, the outputs of all other resting or activated nodes are at most their plateaus. Theorem \ref{thm:barrier} prevents contact on this coalition. Guard monotonicity gives the algebraic nesting. No comparison of the entire fold-latch and post-fold-latch trajectories is asserted.
+\end{proof}
+The width of this uncertainty band is a network-dependent object. Close to a cascade tipping point it may include many nodes even if the per-node guard gap is small. From \eqref{eq:safe},
+\[x_f-x_i^s=\frac{\sqrt{16+12(\eps+2\sqrt{\eps D_i})}-4}{6}=\tfrac12\sqrt{\eps D_i}+O(\eps)\]
+for fixed $D_i$ as $\eps\downarrow0$. The result is a finite-rate spatial margin, not the classical dynamic saddle-node delay law for a prescribed transverse slow ramp. Here slow feedback depends on the fast displacement, and the two settings should not be conflated.
+
+\begin{corollary}[Eventual exactness away from a marginal protected coalition]\label{cor:limit}
+For a fixed network and plateaus, if $N\setminus\C(c^f)$ admits a witness $q_i<c_i^f$ for every one of its members, then there exists $\eps_0>0$ such that $A_\eps(c^f)=\C(c^f)$ for all $0<\eps\le\eps_0$.
+\end{corollary}
+\begin{proof}
+Each $W_i'(q_i)>0$; finiteness of the network allows a common positive $\eps_0$ satisfying \eqref{eq:cone}. Apply the general part of Theorem \ref{thm:exact}. The statement is trivially true if the protected coalition is empty.
+\end{proof}
+A strict residual margin gives a further quantitative robustness rule. If $q$ is a feasible fold witness, replace $q_i$ by $\min(q_i,c_i^s)$. Incoming recipient contributions cannot increase; the loss in restoring force is bounded by $g_i'(0)(q_i-c_i^s)_+$. Therefore any negative residual slack of at least this amount survives clipping, giving a safe finite-rate certificate. This construction also explains why convergence of the static cascade need not be uniform near threshold.
+
+\subsection{A rigorous counterexample at the static fold threshold}
+\begin{theorem}[Finite-rate overshoot at a feasible fold equilibrium]\label{thm:overshoot}
+Consider one recipient with no recipient coupling, constant forcing $f\ge0$, $D>0$ as in \eqref{eq:core}, and fold guard $c=x_f-r$. At the static threshold $f_*=g(c)$ the point $u=c,w=W(c)$ is an equilibrium. If $0<\eps<4D$, the solution from rest reaches $u=c$ in finite time. Moreover some open interval of drives strictly below $f_*$ also reaches $c$ in finite time, although each such drive sufficiently close to $f_*$ admits a strictly subfold static equilibrium.
+\end{theorem}
+\begin{proof}
+At $f_*$, suppose contact never occurs. Lemma \ref{lem:box} applies, with upper forcing $f_*$ (or simply the scalar version of its proof). Eliminating $w=W(u)+\eps u'$ gives the exact second-order equation
+\[\eps u''+(\eps+W'(u))u'+g(u)-f_*=0.\]
+On $u\le c$, $W'(u)\ge0$. The energy
+\[E=\frac{\eps}{2}(u')^2+\int_c^u(g(v)-f_*)\,dv\]
+is nonnegative on the bounded interval, and $E'=-(\eps+W'(u))(u')^2\le-\eps(u')^2$. The trajectory is precompact in $(u,u')$ by the box and the equation. Its omega-limit set is invariant, and $E$ is constant there; hence $u'=0$ there and then $g(u)=f_*$. Strict increase of $g$ implies that the only such point is $(c,0)$. Thus the trajectory converges to the fold equilibrium.
+
+At that equilibrium the linearisation in $(u,w)$ is $\begin{pmatrix}0&1/\eps\\-D&-1\end{pmatrix}$, with characteristic equation $\lambda^2+\lambda+D/\eps=0$. The eigenvalues are complex with negative real part when $\eps<4D$. After a real invertible linear change the local vector field has the form $\dot z=\sigma z+\omega J_0 z+O(|z|^2)$, $\omega\ne0$, where $J_0$ is rotation by $\pi/2$. The polar angle has derivative $\omega+O(|z|)$, bounded away from zero near the equilibrium. A nonequilibrium trajectory converging to it therefore crosses every line through it, including $u=c$, contradicting perpetual $u<c$. At first contact $u'\ge0$; equality would place the trajectory exactly at the equilibrium, impossible in finite time by uniqueness. The crossing is transversal. Continuous dependence on $f$ then preserves a crossing for all sufficiently close subcritical drives, by extending the smooth scalar equation a short time beyond contact. For $0<f<f_*$, strict monotonicity of $g$ yields a unique subfold root. This proves the assertion.
+\end{proof}
+The counterexample shows that a subfold equilibrium can coexist with a transient that reaches the fold at a positive time-scale ratio. Section~8 estimates the size of this effect in a scalar example. We make no claim about a universal asymptotic coefficient.
+
+\section{Robustness, oscillatory outputs and intervention}
+\subsection{A convex certificate under interval connectome uncertainty}
+Let effective weights lie in $b_{ij}\in[\underline b_{ij},\overline b_{ij}]\subset[0,\infty)$, with $D_i=4+\sum_j b_{ij}$. The same fixed reference $r$ is used for each parameter realisation, with reference balance imposed or its error explicitly included as an additive slow input $d_i(s)$. Let $d_i(s)\le d_i^+$, and let seeds and activated nodes have outputs bounded above by $a_j^+\ge c_j$ for recipients. These are model envelopes, not inferred physiological facts.
+For a proposed protected coalition $P$, define $v_j=q_j$ on $P$, $v_j=a_j^+$ outside $P$, and the row envelope
+\begin{equation}
+ \Psi_i(q)=d_i^++\sum_j \max\{\underline b_{ij}(v_j-q_i),\overline b_{ij}(v_j-q_i)\}-4q_i-W_i(q_i).\label{eq:robust}
+\end{equation}
+\begin{theorem}[Robust convex containment]\label{thm:robust}
+Fix $\eps\le\bar\eps$ and $\bar D_i=4+\sum_j\overline b_{ij}$. If $P$ has a witness $0\le q_i\le c_i$ with
+\begin{equation}
+ \Psi_i(q)\le0,\quad W_i'(q_i)\ge\bar\eps+2\sqrt{\bar\eps\bar D_i},\qquad i\in P,\label{eq:robcond}
+\end{equation}
+where the witness lies on the pre-fold branch, then no member of $P$ contacts its guard at any finite time for any admissible weights and outputs. Feasibility of \eqref{eq:robcond} on that branch is convex.
+\end{theorem}
+\begin{proof}
+Each maximum in \eqref{eq:robust} is the support function of a scalar interval applied to an affine difference. Thus it is convex; $-W_i$ is convex on the pre-fold branch. The derivative constraint is equivalent to an upper coordinate bound via the explicit left root \eqref{eq:safe} with $\bar\eps,\bar D_i$. For every admissible row, the slow residual at the upper witness is no larger than $\Psi_i(q)$. Use the shear with $\beta_i=\sqrt{\bar\eps\bar D_i}$: the condition $\beta_i(W_i'(q_i)-\beta_i)\ge\bar\eps(\bar D_i+\beta_i)$ implies the corresponding inequality for the actual $\eps,D_i$. The upper-face proof of Theorem \ref{thm:barrier} now holds uniformly. It does not require that the actual output be nonnegative. It also works for locally bounded time-dependent weights if the reference mismatch is included in $d_i$, and $\eps$ is fixed; the shear itself is constant.
+\end{proof}
+The row maximum treats stronger coupling to a larger-displacement neighbour as adverse, but weaker coupling to a lower-displacement neighbour as adverse. Simply choosing all weights at their upper endpoints is not a valid robustification of diffusive coupling. Equation \eqref{eq:robust} accounts for this sign exactly at the chosen witness. Independent intervals are a conservative outer description of correlated connectome uncertainty. Theorem \ref{thm:robust} is sufficient for safety, not necessary for safety of all uncertain realisations.
+
+\subsection{Forced contact with cumulative, rather than constant, drive}
+Actual ictal signals oscillate and may fall below a putative plateau. We now give a conditional lower certificate without requiring pointwise constant outputs. For a fixed set $A$ of already contacted nodes (no additional contacts on an interval $J=[s_0,s_0+T]$), suppose the nominal external input obeys
+\begin{equation}
+ \int_J f_i(s)\,ds\ge T f_i^--E_i,\qquad E_i\ge0.\label{eq:cumulative}
+\end{equation}
+This is a lower bound on the integral on each eligible interval. For example if every active output has mean at least $a_j^-$ with bounded primitive deficit $e_j$, then $f_i^-=\sum_{j\in S\cup A}b_{ij}a_j^-$ and $E_i=\sum_{j\in S\cup A}b_{ij}e_j$. It is not a pointwise lower bound. It requires a validated waveform envelope and a specified time window. Allow perturbations to the nominal slow right-hand side bounded below by $-\eta_i$ uniformly on the resting box, with the box enlarged if necessary to remain valid.
+\begin{theorem}[Cumulative-drive drift certificate]\label{thm:cumulative}
+Suppose $\lambda\in\Delta_I$ satisfies $\lambda^T(f^-+B_I q-g(q))\ge d>0$ for all $q\in[-L,c_I]$. If $d>\lambda^T\eta$, then an event-free interval on which \eqref{eq:cumulative} holds has length no greater than
+\begin{equation}
+ \frac{\sum_{i\in I}\lambda_i[H_i-\ell_i+\eps(c_i+L)]+\lambda^TE}{d-\lambda^T\eta}.\label{eq:cumulativebound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The drift identity is valid with time-dependent external drive and additive perturbation. Integrating and applying the assumed lower integral bounds gives $\lambda^T[p(s_0+T)-p(s_0)]\ge (d-\lambda^T\eta)T-\lambda^TE$. Apply the rectangle bounds. No pointwise order of the recipient trajectories is needed.
+\end{proof}
+For a constant but uncertain connectome the perturbation from nominal weights is $\sum_j(b_{ij}-b^0_{ij})(v_j-u_i)$; if every output is bounded in $[-L,a_j^+]$ and $u_i\in[-L,c_i]$, a valid row allowance is
+\[\eta_i=\bar d_i+\sum_j \sup|b_{ij}-b^0_{ij}|\max\{a_j^++L,c_i+L\},\]
+where $\bar d_i$ bounds the magnitude of the additive reference error. One must enlarge $L,H$ for the actual input and parameter bounds (the same inward-face proof applies). This uses nominal $f^-$ and $E$ computed with nominal weights, so the perturbation is not counted twice. The estimate is conservative and may cause abstention. When outputs are known only after a recruitment latency, wait until the previously contacted nodes satisfy their envelopes; then apply the bound on the remaining interval. If the horizon expires before that bound, no forced-cascade conclusion follows. For permanent plateaus the global deadline \eqref{eq:globaltime} applies directly; for time-limited or oscillatory waves one must verify the cumulative conditions stage by stage. The theorem does not prove that real ictal waveforms obey these conditions.
+
+\subsection{What the theory permits in virtual intervention}
+For a candidate virtual lesion or disconnection, recalculate the reference equilibrium, effective weights, row losses, guard and output envelopes. A sufficient robust containment screen is feasibility of \eqref{eq:robcond} on a required protected set. A dual forced-contact certificate can reject some inadequate interventions. Optimising the intervention itself is generally not convex, since the products of variable weights and displacement differences are bilinear and the protected coalition can change discontinuously. The convexity here is conditional on the uncertainty set or a fixed intervention, not a global solution of the surgical optimisation problem. Neither the theorem nor the synthetic experiments justify recommending any physical intervention.
+
+\section{Numerical experiments and reproducibility}
+All examples are synthetic, with fixed baseline $r$ and calibrated $\theta$ as in Section 2. The simulations integrate \eqref{eq:core} with the same guard and plateau rule as the static calculation, using SciPy BDF with sparse analytic Jacobian, relative tolerance $2\cdot10^{-8}$, absolute tolerance $2\cdot10^{-10}$, maximum step $0.15$ slow units, and first-contact events. The scalar example uses Radau and tighter tolerance. Standard floating-point computations are not independently validated interval arithmetic; the proved inequalities are exact-arithmetic statements. Reported agreements are numerical checks rather than further mathematical proofs. The code bundle specifies the deterministic random seeds and all parameters.
+
+\subsection{Scalar overshoot and the finite-rate gap}
+Take $r=-1.7$, $D=4$ with an additive constant slow drive, and $c=-4/3-r$. Then $f_*=1.78485185$. Theorem \ref{thm:overshoot} implies overshoot for some $f<f_*$. A bisection of the observed first-contact classification over a six-slow-unit horizon gives the estimates below (not a proof that the set of crossing drives is an interval outside the cone). The point at $f_*$ always crosses in this experiment.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\eps$ & observed boundary $f/f_*$ & reduction from $f_*$ & time at $f_*$\\\midrule
+$1/2857$ & 0.990865 & 0.91\% & 0.37852\\
+0.002 & 0.978524 & 2.15\% & 0.38090\\
+0.01 & 0.953621 & 4.64\% & 0.39050\\
+0.05 & 0.903860 & 9.61\% & 0.43040\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{scalar.pdf}\caption{Scalar finite-rate crossing. Left: trajectories at the static fold threshold. Right: relative reduction in the numerical crossing boundary. The observations are consistent with a square-root-sized gap but do not establish an asymptotic law.}\label{fig:scalar}\end{figure}
+The scalar example has $D=4$ and additive forcing independent of coupling; it is an admissible slow-input extension of the single-recipient reduction. It isolates the mechanism, rather than representing a fitted patient.
+
+\subsection{Six recipients: collective drive and delayed relays}
+Take references $r=(-1.70,-1.85,-1.65,-1.85,-1.75,-2.10)$, two source regions $s_1,s_2$, recipient plateaus $a_i=1.6$, and the following nonzero directed weights (all unlisted weights are zero):
+\begin{center}
+\begin{tabular}{lll}\toprule
+Source $\to$ recipient & weight & interpretation in synthetic graph\\\midrule
+$s_1\to1$, $s_2\to1$ & 2.2 each & shared drive\\
+$s_2\to3$ & 1.8 & second entry path\\
+$1\to2$, $2\to3$, $3\to4$ & 3, 2.4, 2.7 & relay chain\\
+$2\to5$, $4\to5$ & 1.3 each & convergent drive\\
+$5\to6$, $6\to1$ & 0.3, 0.15 & weak return loop\\\bottomrule
+\end{tabular}
+\end{center}
+At $\eps=1/2857$ and guard $x=-1.4$ the cone condition holds for all six recipients. For source outputs $(0.7,0)$ or $(0,0.7)$ no node contacts; jointly $(0.7,0.7)$ the exact algebraic rounds (one-based labels) are $\{1\}$, $\{2,3\}$, $\{4\}$, $\{5\}$. Numerical first-contact times are $0.20855$, $0.41505$, $0.42025$, $0.66852$, $0.69696$ for nodes 1--5 respectively. Node 6 remains protected. Thus a one-source-at-a-time propagation analysis can miss a joint cascade, and a parallel algebraic round should not be interpreted as a synchronous event.
+
+\begin{proposition}[Failure of submodularity of cascade size]
+For fixed recipient plateaus and a selectable finite seed set, the number of eventually contacting recipients in the cone-valid regime need not be a submodular function of the selected seeds.
+\end{proposition}
+\begin{proof}
+An analytic counterexample suffices. Use one recipient, two seed edges of weight $b>0$, and guard $0<c<x_f-r$ satisfying \eqref{eq:cone} for a sufficiently small positive $\eps$. Keep both edges present for every seed selection, so $D=4+2b$ stays fixed; unselected seeds output zero. Choose a seed output $a$ so that $g(c)/2<ba<g(c)$. With either seed alone the scalar equilibrium is feasible and the exact cascade is empty; with both seeds it is infeasible and the recipient contacts. Therefore the marginal gain of the second seed is larger when the first is selected than when it is absent. This violates the submodular inequality. The six-node example above is a larger numerical illustration.
+\end{proof}
+This does not say that every greedy intervention method fails, but it rules out an automatic appeal to submodularity-based approximation guarantees for the general model.
+
+With source outputs $(1.6,1.6)$, the pre-fold and fold algebraic closures both select nodes 1--5 in three rounds. The finite-rate integrations at these guards also contact exactly those nodes. For the post-fold guard $x=-1$, the algebraic lower certificate guarantees only node 1, while the separate post-fold progressive integration contacts nodes 1--5. This illustrates genuine conservatism of the nonmonotone-direction certificate. The first-round explicit adjoint at the pre-fold guard gives a time bound $5.295$ slow units (observed first contact $0.05389$); at the fold the bound is $6.150$ (observed $0.05757$). These loose bounds are intentional worst-case guarantees, not calibrated predictions of onset time.
+
+\subsection{162-node scale and region-specific enclosures}
+We generated two seeds and 160 recipient regions in four 40-node modules. Reference coordinates are uniform on $[-1.95,-1.57]$. Directed background edges have probability $0.07$ within modules and $0.003$ between modules, with nonzero weights uniform on $[0.12,0.65]$. A 65-node directed relay backbone has added weights uniform on $[2,3.8]$. Seven seed edges have fixed weights in $[2.5,3.5]$. The resulting matrix has 523 nonzero recipient edges, $\max D_i=12.0071$, and $a_i=1.6$. This is a deliberately constructed network, not an anatomical reconstruction; 162 is the dimensional scale of the VEP atlas \cite{atlas}, not an assertion of anatomical correspondence.
+
+At $\eps=1/2857$, the adaptive safe surface in \eqref{eq:safe} varies from $-1.36508$ to $-1.35187$. We compared the fold closure, the adaptive upper closure, and independent finite-rate integrations (20 slow units maximum). The results below use the two sources at $1.6\times$ the indicated multiplier. Set inclusions, not just counts, were checked in the executed comparisons. A fixed safe guard at $-1.4$ was also tested to demonstrate the benefit of the adaptive formula.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}\toprule
+Multiplier & $|\C(c^f)|$ & Fold ODE & Adaptive upper & Safe ODE$^\dagger$ & Fixed upper & Last fold time\\\midrule
+0.55 & 0 & 0 & 0 & 0 & 12 & --\\
+0.75 & 5 & 5 & 5 & 5 & 22 & 0.4301\\
+1.00 & 11 & 11 & 27 & 27 & 64 & 0.8808\\
+1.25 & 13 & 13 & 27 & 27 & 64 & 0.3965\\
+1.50 & 17 & 17 & 36 & 36 & 64 & 1.3967\\\bottomrule
+\end{tabular}\par\vspace{2pt}\footnotesize $^\dagger$ Separate progressive model with adaptive safe guards; not the fold trajectory.
+\end{center}
+The adaptive closure is exact for its own guard in each numerical case and supplies an upper bound for the fold model. At the first two multipliers the fold enclosure collapses to a single set. At the three larger multipliers it does not: the model correctly identifies unresolved nodes rather than misreporting them as safe or forced. For the post-fold guard $x=-1$, algebraic guaranteed counts at the five multipliers are $0,0,0,0,2$. Separate post-fold ODE comparisons were completed at the first three multipliers, with counts $0,5,11$; the remaining larger-drive post-fold integrations were not completed in the execution window. The algebraic lower theorem is not validated by comparing a post-fold closure with a fold-latch trajectory, and we make no such claim.
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{network.pdf}\caption{Original fixed-guard experiment. Left: fold ODE counts and the conservative interval from the fixed pre-fold surface $x=-1.4$ (the adaptive surface in the table tightens these bounds). The post-fold curve is an algebraic count for a distinct guard model, not a lower bound on actual ictal oscillations. Right: finite-rate fold contacts at multiplier 1.}\label{fig:large}\end{figure}
+
+\subsection{Random-network stress tests and computational costs}
+A separate reproducible stress test used 36 random networks of 12 recipients plus two seeds. Recipient references were uniform on $[-2.05,-1.6]$, recipient edges independently present with probability $0.22$ and weights uniform on $[0.1,3]$, seed edges with probability $0.25$ and weights uniform on $[0.1,3.5]$. Seed amplitudes were uniform on $[0.5,2.3]$, recipient plateaus $1.8$, and $\eps$ log-uniform from $10^{-4}$ to $10^{-2.9}$. Adaptive pre-fold, fold and post-fold ($x=-1$) progressive models were integrated separately for up to 20 slow units. In 36/36 cases the adaptive pre-fold active set equalled the static closure; in 36/36 cases the fold ODE set lay between the two algebraic sets; and in 36/36 cases the separate post-fold ODE set contained its algebraic lower closure. The fold enclosure width averaged $0.556$ nodes, with maximum 8; in this random sample the fold lower set happened to equal the numerical fold set in every case. This is a sample property, not a theorem of exactness at the fold. The scalar counterexample proves that such a theorem would be false.
+
+The clipped algorithm uses at most $n$ nonempty rounds, each involving matrix-vector products and independent scalar inversions. With $m$ edges, $k$ contraction iterations and $b$ scalar bisection steps, an implementation using sparse storage costs $O(n k(m+nb))$ in the worst-case round count, and $O(m+n)$ working memory for the fixed-point stage. The explicit adjoint adds a sparse linear solve when a timing certificate is required. The worst-case number of iterations depends on $\rho$ and the requested tolerance, not on $1/\eps$ except indirectly through the guards. For the 160-recipient example, ordinary Python calculations of three fixed-guard closures together took approximately 0.53--0.78 seconds, while the fold ODE integrations took 0.34--2.36 seconds in the same environment; the smallest-drive case favoured direct integration. These timings are indicative only, not a controlled performance benchmark. No claim of universal speedup is warranted. Sparse direct integration is already competitive for some workloads. The benefit is a provable distinction between containment, forced contact, and abstention, not merely runtime.
+
+\subsection{Numerically certifying signs rather than rounding them}
+The companion implementation uses a residual tolerance $10^{-8}$ and therefore is an illustrative floating-point algorithm. For a rigorous implementation, if $\tilde q$ is an approximate fixed point, the contraction yields
+\[\|q^A-\tilde q\|_\infty\le \|T_A\tilde q-\tilde q\|_\infty/(1-\rho).\]
+With interval-enclosed scalar inversions and outward-rounded arithmetic this gives an enclosure of the true residual, using Lipschitz constants $g_i'(0)+\sum_{j\in I}b_{ij}$. Only a strictly positive lower residual should be classified as a forced coordinate. Iteration downward from $c$ gives upper enclosures of $q^A$; if the true fixed point is strictly below every guard, the residual is zero by the clipped equation. A directly verified feasible upper witness is another sufficient stopping condition. At unresolved signs or exact equality, return undecided rather than infer strict violation. For the adjoint certificate, if $\tilde\lambda\ge0$, $\one^T\tilde\lambda=1$ and $v=J^T\tilde\lambda$ is computed with error bounds, the tangent inequality gives the checkable lower bound
+\[\tilde\lambda^TR-\sum_j\max\{v_j(-L-q_j),v_j(c_j-q_j)\}\]
+for $\tilde\lambda^TR^A$ on the whole signed box (valid for any chosen $q\in Q$ used in the tangent). Verify this lower bound by interval arithmetic; an exact inverse is unnecessary. Numerical validation with certified arithmetic remains future work.
+
+\section{Scientific implications and a falsifiable validation programme}
+Patient-specific models use structural connectivity to investigate the relation between seizure onset and spread \cite{vep,proix17}. The theory separates three quantities: intrinsic autonomous excitability (encoded partly in $\theta_i$), a source-conditioned vulnerability of the resting network (its protected coalition), and the time required for a sufficiently sustained drive to force contact. These are not interchangeable. A small autonomous instability score need not identify a relay that becomes vulnerable only after other recipients are activated. Conversely a strong edge need not be adverse if its neighbour is less displaced. The results supply a way to preserve this distinction under uncertainty.
+
+VEP has been developed as a personalised network model \cite{vep,hashemi}, and retrospective studies have examined agreement with clinical localisation and surgical outcomes \cite{makhalova,wang}. A public resource of 30 virtual epilepsy patients based on patient-specific anatomical and functional data \cite{cohort} offers an appropriate first external benchmark. We did not retrieve or analyse that cohort in this work. The following plan is designed to be falsifiable rather than to count agreement with our own hybrid rule as clinical validation.
+\begin{enumerate}
+\item \textbf{Full-model bridge.} For each virtual patient, draw parameters from fitted posterior samples; solve the resting reference and flag failures. Simulate the full five-variable Epileptor (including its memory term as needed) with actual source trajectories. Compare fold and post-fold contacts, subsequent ictal activity, and timings; measure how often the assumed output envelopes hold and whether pre-fold equations approximate the full model. If the waveform or equation assumptions fail, the certificate must abstain or be enlarged, not counted as verified.
+\item \textbf{Baselines.} Compare linear stability analysis \cite{proix17}, direct integration stopped at the first guard contact, the proposed closure and enclosure, and full numerical simulation on identical networks, parameter samples and source stimuli. Record region-set precision/recall, first-contact and time-to-ictal differences, computational cost, and certificate coverage. Report the rate of incorrect safe and forced labels separately. The primary mathematical prediction is that the cone-safe label avoids the transient overshoot error of static fold feasibility; the primary model-level hypothesis is that conditional envelopes retain useful coverage in realistic simulations.
+\item \textbf{Uncertainty and intervention.} Vary coupling, delays, source durations, onset dynamotype, atlas scale and baseline fits. Include correlated parameter posteriors, not merely independent intervals. Compare candidate virtual interventions by their robust protected sets and full-model outcomes. Hold anatomical weight uncertainty fixed when testing drive uncertainty. Evaluate if abstention is concentrated in clinically important nodes.
+\item \textbf{Independent recordings.} With appropriate permissions, use held-out SEEG seizures, a sensor observation model, and blinded annotations of onset and spread. Report performance only on sampled regions where ground truth is defensible; distinguish unobserved regions from true negatives. Use patient-level rather than seizure-level resampling, and predefine endpoint and error metrics. Surgical outcome is an indirect network-level endpoint, not direct ground truth for an individual edge. Prospective clinical utility must be assessed separately.
+\end{enumerate}
+A convincing result would be both accurate when the certificate speaks and informative often enough to change a model-based scientific conclusion. A mathematically sound but almost always abstaining method, or one whose assumptions rarely hold in full Epileptors, would have limited practical relevance. Conversely an apparently accurate shortcut with unquantified false-safe errors would not justify a clinical decision.
+
+\section{Limitations, next mathematical problems and conclusion}
+The principal limitation is the activation/output abstraction. We have proved finite-rate guard reachability in a progressive two-dimensional model. We have not proved that the full six-state representation of the Epileptor, including the memory filter and spike-wave ensemble, enters an ictal limit cycle after crossing the chosen surface. Nor have we derived a general saddle-node passage theorem for that full model. A region may recruit through a separatrix before the fold, exhibit a different dynamotype, or recover before its neighbours are recruited. Delays, fast synchrony, noise, and cessation of the drive may change the cascade. The cumulative-drive theorem is a conditional way to account for some oscillation and finite duration, not a substitute for validating the waveforms. Real epileptogenic tissue and effective connectome uncertainty are not identifiable from the mathematical certificate alone.
+
+There are several natural, distinct mathematical directions. The first is to derive valid output envelopes for the full fast-slow model, rather than prescribing plateaus, using local invariant manifolds and controlled passage near the fold. A second is to study the inner fold scaling: Theorem \ref{thm:overshoot} proves strict subcritical overshoot, and the safe surface gives an $O(\sqrt\eps)$ conservative displacement margin, but neither gives a sharp universal asymptotic for the actual dynamic threshold. A third is to extend the convex drift obstruction to alternative dynamotypes or signed/delayed coupling: this requires new structural hypotheses, not merely relabelling the present proof. A fourth is to develop certified sparse solvers and optimal robust interventions with appropriate treatment of nonconvex design variables.
+
+\paragraph{Conclusion.} The advance is a change in what one can prove about computational seizure models. On an explicit finite-rate domain, the nonlinear cascade's final active set is exactly a graph closure of convex feasibility problems. At and beyond the fold, a separating drift certifies unavoidable contacts in finite time without assuming a slow manifold, and a protective shear certifies the opposite direction where applicable. A rigorous single-node counterexample proves why an algebraic fold criterion alone is not dynamically safe. These statements are more informative than a numerical propagation score because they identify precisely which assumptions support the inference, and which regions remain unresolved. Independent review is needed to assess the novelty of these results, and external validation is needed to establish their biological relevance.
+
+\appendix
+\section{Implementation algorithm and notation}
+\paragraph{Static closure.} Input $r,B,D,c,a$ and source amplitudes. Initialise $A=\varnothing$. For $I=N\setminus A$ iterate \eqref{eq:clip} from zero (or from two enclosing iterates) to its unique fixed point. Compute $R=f^A+B_Iq-g(q)$. If there are no positive residuals, return $A$ and a protected witness; otherwise activate all strictly positive residual coordinates algebraically, update $f^A$, and repeat. Return $N$ immediately if all recipients have been activated. To obtain a timing witness choose $i$ with positive residual and solve \eqref{eq:adjoint}; use \eqref{eq:timebound} or the integrated version \eqref{eq:cumulativebound}. To bound the actual fold model compute the closure twice, once at $c^f$, once at $c^s$; mark their difference unresolved. For post-fold guarantees use the chosen $c^p$ and the lower certificate only. Exact arithmetic is assumed in the theorem; Section 8 discusses verified signs.
+
+\begin{center}\small
+\begin{tabular}{p{.25\linewidth}p{.67\linewidth}}\toprule
+Symbol & Meaning\\\midrule
+$S,N,A,I,P$ & External seeds, recipients, active set, resting complement, protected coalition\\
+$r_i, x_f, c_i$ & Resting reference, fast fold, guard displacement\\
+$u_i,w_i,y_i,p_i$ & Fast displacement, slow deficit, sheared slow variable, auxiliary drift variable\\
+$W_i,g_i$ & Cubic deficit and total static restoring function\\
+$b_{ij},D_i,f_i^A$ & Effective directed weight, row self-loss, active-source input\\
+$a_i,\eps$ & Plateau displacement, fast-to-slow time ratio\\
+$q^A,R^A,V(A)$ & Clipped fixed point, residual, strictly violated saturated coordinates\\
+$\C(c),A_\eps(c)$ & Algebraic closure, actual finite-contact set of progressive model\\
+$c^s,c^f,c^p$ & Safe pre-fold, fold, and post-fold guard vectors\\
+$\lambda,J,d$ & Nonnegative dual weight, static Jacobian with reversed sign, dual drift margin\\
+$L,\ell_i,H_i$ & Common lower displacement magnitude, slow lower and upper box bounds\\
+$E,\eta$ & Cumulative drive deficit, perturbation allowance\\\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Files.} The reproducibility bundle contains \texttt{experiments.py}, \texttt{stress.py}, raw text outputs and source LaTeX. It requires Python, NumPy, SciPy and Matplotlib. The base experiment creates Figures 1--2; stress tests reproduce the 36-network counts and the adaptive guard comparison. Some post-fold large-network integrations exceeded the original execution budget; the raw output records the completed cases. No external clinical data are bundled.
+
+\begin{thebibliography}{99}\small
+\bibitem{jirsa} Jirsa VK, Stacey WC, Quilichini PP, Ivanov AI, Bernard C. On the nature of seizure dynamics. Brain 137 (2014), 2210--2230. \href{https://doi.org/10.1093/brain/awu133}{doi:10.1093/brain/awu133}.
+\bibitem{saggio} Saggio ML, Crisp D, Scott JM et al. A taxonomy of seizure dynamotypes. eLife 9 (2020), e55632. \href{https://doi.org/10.7554/eLife.55632}{doi:10.7554/eLife.55632}.
+\bibitem{proix14} Proix T, Bartolomei F, Chauvel P, Bernard C, Jirsa VK. Permittivity coupling across brain regions determines seizure recruitment in partial epilepsy. J Neurosci 34 (2014), 15009--15021. \href{https://doi.org/10.1523/JNEUROSCI.1570-14.2014}{doi:10.1523/JNEUROSCI.1570-14.2014}.
+\bibitem{proix17} Proix T, Bartolomei F, Guye M, Jirsa VK. Individual brain structure and modelling predict seizure propagation. Brain 140 (2017), 641--654. \href{https://doi.org/10.1093/brain/awx004}{doi:10.1093/brain/awx004}.
+\bibitem{proix18} Proix T et al. Predicting the spatiotemporal diversity of seizure propagation and termination in human focal epilepsy. Nat Commun 9 (2018), 1088. \href{https://doi.org/10.1038/s41467-018-02973-y}{doi:10.1038/s41467-018-02973-y}.
+\bibitem{critical} \emph{Critical dynamics in the spread of focal epileptic seizures: Network connectivity, neural excitability and phase transitions}. PLoS Comput Biol (2022). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9397939/}{Full text, PMCID PMC9397939}.
+\bibitem{karosas} Karosas DM, Saggio M, Stacey WC. Seizure recruitment properties are dependent upon dynamotype: A modeling study. PLoS Comput Biol 22 (2026), e1013975. \href{https://doi.org/10.1371/journal.pcbi.1013975}{doi:10.1371/journal.pcbi.1013975}.
+\bibitem{watts} Watts DJ. A simple model of global cascades on random networks. Proc Natl Acad Sci USA 99 (2002), 5766--5771. \href{https://doi.org/10.1073/pnas.082090499}{doi:10.1073/pnas.082090499}.
+\bibitem{smith} Smith HL. \emph{Monotone Dynamical Systems: An Introduction to the Theory of Competitive and Cooperative Systems}. AMS, 1995. \href{https://doi.org/10.1090/surv/041}{doi:10.1090/surv/041}.
+\bibitem{boyd} Boyd S, Vandenberghe L. \emph{Convex Optimization}. Cambridge University Press, 2004. \href{https://web.stanford.edu/~boyd/cvxbook/}{Online text}.
+\bibitem{sion} Sion M. On general minimax theorems. Pacific J Math 8 (1958), 171--176. \href{https://doi.org/10.2140/pjm.1958.8.171}{doi:10.2140/pjm.1958.8.171}.
+\bibitem{atlas} Wang HE et al. VEP atlas: An anatomic and functional human brain atlas dedicated to epilepsy patients. J Neurosci Methods 348 (2021), 108983. \href{https://doi.org/10.1016/j.jneumeth.2020.108983}{doi:10.1016/j.jneumeth.2020.108983}.
+\bibitem{vep} Jirsa VK et al. The virtual epileptic patient: Individualized whole-brain models of epilepsy spread. NeuroImage 145 (2017), 377--388. \href{https://doi.org/10.1016/j.neuroimage.2016.04.049}{doi:10.1016/j.neuroimage.2016.04.049}.
+\bibitem{hashemi} Hashemi M et al. The Bayesian Virtual Epileptic Patient: A probabilistic framework designed to infer the spatial map of epileptogenicity in a personalized large-scale brain model of epilepsy spread. NeuroImage 217 (2020), 116839. \href{https://doi.org/10.1016/j.neuroimage.2020.116839}{doi:10.1016/j.neuroimage.2020.116839}.
+\bibitem{makhalova} Makhalova J et al. Virtual epileptic patient brain modeling: Relationships with seizure onset and surgical outcome. Epilepsia 63 (2022), 1942--1955. \href{https://doi.org/10.1111/epi.17310}{doi:10.1111/epi.17310}.
+\bibitem{wang} Wang HE et al. Delineating epileptogenic networks using brain imaging data and personalized modeling in drug-resistant epilepsy. Sci Transl Med 15 (2023), eabp8982. \href{https://doi.org/10.1126/scitranslmed.abp8982}{doi:10.1126/scitranslmed.abp8982}.
+\bibitem{cohort} Dollomaja B, Wang HE, Guye M, Makhalova J, Bartolomei F, Jirsa VK. Virtual epilepsy patient cohort: Generation and evaluation. PLoS Comput Biol 21 (2025), e1012911. \href{https://doi.org/10.1371/journal.pcbi.1012911}{doi:10.1371/journal.pcbi.1012911}.
+\end{thebibliography}
+\end{document}

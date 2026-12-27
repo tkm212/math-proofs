@@ -1,0 +1,6 @@
+random stress 36 36 36 36 mean width 0.5555555555555556 max width 8 extra fold contacts 0 max recruited 11
+synergy [[], [], [], [[0], [1, 2], [3], [4]]] [0.20854997 0.41504709 0.42025286 0.66852338 0.69695593        nan]
+adaptive guard range -1.36507906850904 -1.3518718353250618
+adaptive 0.55 0 0 0 0 0 0
+adaptive 0.75 0 5 5 5 5 5
+adaptive 1 0 11 11 11 27 27

@@ -1,0 +1,9 @@
+Independent adaptive-guard comparison, same network/parameters as experiments.py:
+Safe x range: -1.36507906850904 to -1.3518718353250618
+Multiplier | algebraic adaptive count | separate adaptive ODE count | exact set equality | algebraic rounds
+0.55 | 0 | 0 | True | 0
+0.75 | 5 | 5 | True | 4
+1.00 | 27 | 27 | True | 8
+1.25 | 27 | 27 | True | 7
+1.50 | 36 | 36 | True | 8
+The separate stress.py run completed all 36 random-network cases and the first three large post-fold cases before timing out; see stress.txt. The remaining adaptive comparisons above were completed independently.

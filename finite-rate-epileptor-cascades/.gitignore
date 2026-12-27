@@ -1,0 +1,8 @@
+generated/
+__pycache__/
+.venv/
+*.aux
+*.log
+*.out
+*.toc
+original/paper.pdf
